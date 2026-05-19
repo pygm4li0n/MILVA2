@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Milva · Impresión 3D & Estampados | Pastel Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pastel-pink: #FFD1DC;
+            --pastel-lavender: #E0BBE4;
+            --pastel-mint: #B5EAD7;
+            --pastel-peach: #FFDAC1;
+            --pastel-cream: #FFF5F0;
+            --pastel-rose: #F9C7C2;
+            --pastel-blue: #C5E0F4;
+            --soft-white: #FFFFFF;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --glass-bg: rgba(255, 250, 245, 0.8);
+            --text-dark: #2E2E3A;
+            --text-soft: #5A5A6E;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 20px 35px -8px rgba(0,0,0,0.08), 0 0 0 1px rgba(255,255,255,0.5);
+            --shadow-lg: 0 30px 50px -12px rgba(0,0,0,0.12);
+            --border-radius-card: 32px;
+            --border-radius-pill: 60px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #FFF9F5 0%, #FFF4EE 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* PASTEL BLOBS (soft & elegant) */
+        .bg-blobs {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(70px);
+            opacity: 0.35;
+            border-radius: 50%;
+            animation: floatBlob 18s ease-in-out infinite alternate;
+        }
+        .b1 { width: 480px; height: 480px; background: var(--pastel-pink); top: -150px; left: -100px; }
+        .b2 { width: 520px; height: 520px; background: var(--pastel-lavender); top: 20%; right: -120px; animation-delay: -3s; }
+        .b3 { width: 450px; height: 450px; background: var(--pastel-mint); bottom: 10%; left: -50px; animation-delay: -6s; }
+        .b4 { width: 500px; height: 500px; background: var(--pastel-peach); bottom: 20%; right: -80px; animation-delay: -9s; }
+        .b5 { width: 380px; height: 380px; background: var(--pastel-blue); top: 45%; left: 60%; animation-delay: -2s; }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(3%, 4%) scale(1.08); }
+        }
+
+        /* PASTEL HEARTS (soft & whimsical) */
+        .hearts {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .heart {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.2;
+            animation: heartFloat 14s ease-in-out infinite;
+            color: #F4ACB7;
+            text-shadow: 0 0 12px rgba(244,172,183,0.3);
+        }
+        .h1 { top: 6%; left: 5%; animation-delay: 0s; }
+        .h2 { top: 20%; right: 12%; animation-delay: 2s; }
+        .h3 { bottom: 25%; left: 15%; animation-delay: 4s; }
+        .h4 { bottom: 15%; right: 20%; animation-delay: 6s; }
+        .h5 { top: 50%; left: 70%; animation-delay: 1s; }
+        .h6 { top: 32%; left: 35%; animation-delay: 5s; }
+        .h7 { top: 75%; left: 25%; animation-delay: 3s; }
+        .h8 { top: 85%; right: 35%; animation-delay: 7s; }
+        .h9 { top: 12%; right: 45%; animation-delay: 2.5s; }
+        .h10 { top: 62%; left: 12%; animation-delay: 4.5s; }
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); opacity: 0.2; }
+            50% { transform: translateY(-18px) rotate(3deg); opacity: 0.35; }
+        }
+
+        /* TINY STARS pastel */
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            font-size: 1rem;
+            opacity: 0.3;
+            animation: starTwinkle 5s ease-in-out infinite;
+            color: #FDE2A2;
+        }
+        .st1 { top: 12%; left: 18%; animation-delay: 0s; }
+        .st2 { top: 28%; right: 22%; animation-delay: 1s; }
+        .st3 { bottom: 40%; left: 45%; animation-delay: 2s; }
+        .st4 { bottom: 18%; right: 35%; animation-delay: 3s; }
+        .st5 { top: 70%; left: 10%; animation-delay: 1.5s; }
+        .st6 { top: 45%; left: 88%; animation-delay: 2.5s; }
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(1.25); }
+        }
+
+        .container {
+            width: min(1240px, 92%);
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* NAVIGATION – soft & elegant */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 0 24px;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            margin-bottom: 12px;
+        }
+        .nav-logo {
+            font-weight: 800;
+            font-size: 3rem;
+            letter-spacing: -1.5px;
+            background: linear-gradient(135deg, #7A6A8C, #C4A5C7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            padding: 8px 24px;
+            border-radius: var(--border-radius-pill);
+            transition: all 0.25s ease;
+            background: rgba(255,255,240,0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-links a:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.06);
+            border-color: var(--pastel-lavender);
+        }
+        .nav-links a.cta-nav {
+            background: var(--pastel-rose);
+            color: #4A3A4A;
+            border-color: rgba(255,255,255,0.7);
+            box-shadow: 0 4px 14px rgba(244,172,183,0.25);
+        }
+        .nav-links a.cta-nav:hover {
+            background: #FFB7B2;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 40px 0 80px;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .badge {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 40px;
+            background: rgba(255,245,235,0.85);
+            backdrop-filter: blur(12px);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.4px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,245,0.9);
+            color: var(--text-soft);
+            box-shadow: var(--shadow-sm);
+        }
+        h1 {
+            font-size: clamp(3rem, 7vw, 5.8rem);
+            line-height: 0.92;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            color: #2E2A3A;
+            background: linear-gradient(125deg, #3D2C3D, #7D5A7A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .desc {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: var(--text-soft);
+            max-width: 520px;
+            margin-bottom: 36px;
+            font-weight: 450;
+        }
+        .buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            background: #FFFFFF;
+            color: #4A3A4A;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255,255,245,0.9);
+            text-decoration: none;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
+            background: #FFFBF7;
+            border-color: var(--pastel-pink);
+        }
+        .btn-outline {
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.25s;
+            background: transparent;
+            color: var(--text-dark);
+            border: 1.5px solid rgba(100,80,100,0.2);
+            text-decoration: none;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+        }
+        .btn-outline:hover {
+            background: rgba(255,240,245,0.7);
+            border-color: var(--pastel-lavender);
+            transform: translateY(-2px);
+        }
+
+        /* LOGO WRAP pastel */
+        .logo-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .glow-ring {
+            position: absolute;
+            width: 88%;
+            height: 88%;
+            border-radius: 50%;
+            background: conic-gradient(from 120deg, var(--pastel-pink), var(--pastel-lavender), var(--pastel-mint), var(--pastel-peach), var(--pastel-pink));
+            filter: blur(45px);
+            opacity: 0.55;
+            animation: spinRing 20s linear infinite;
+        }
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .logo-img {
+            position: relative;
+            width: min(480px, 88%);
+            border-radius: 50%;
+            box-shadow: 0 25px 55px -12px rgba(0,0,0,0.2), 0 0 0 8px rgba(255,250,240,0.6);
+            z-index: 2;
+            background: #FFFBF5;
+        }
+
+        /* CTA SECTION pastel glass */
+        .cta-section {
+            padding: 70px 0;
+        }
+        .cta-block {
+            background: rgba(255, 248, 245, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 56px;
+            padding: 60px 48px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255,255,245,0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-block::before {
+            content: '';
+            position: absolute;
+            inset: -40px;
+            background: radial-gradient(circle at 30% 20%, var(--pastel-pink), var(--pastel-lavender), var(--pastel-mint));
+            opacity: 0.2;
+            filter: blur(70px);
+            z-index: -1;
+        }
+        .cta-block h2 {
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+            color: #2E2A3A;
+        }
+        .cta-block p {
+            font-size: 1.05rem;
+            max-width: 650px;
+            margin: 0 auto 34px;
+            line-height: 1.7;
+            color: #5E5A6E;
+            font-weight: 450;
+        }
+
+        /* TRABAJOS gallery */
+        .trabajos-section {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 14px;
+            letter-spacing: -1px;
+            color: #3E2E3E;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text-soft);
+            max-width: 600px;
+            margin: 0 auto 52px;
+            line-height: 1.6;
+            font-weight: 450;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 24px;
+        }
+        .gallery-item {
+            aspect-ratio: 1 / 1;
+            background: rgba(255,255,250,0.85);
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,245,235,0.9);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: all 0.3s ease;
+            color: #B7A0B2;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--pastel-lavender);
+            color: #9B7C9C;
+            background: white;
+        }
+
+        /* PRODUCTOS – pastel y refinado */
+        .section {
+            padding: 70px 0;
+        }
+        .category {
+            margin-bottom: 64px;
+        }
+        .cat-header {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .cat-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255,245,240,0.9);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255,240,230,0.8);
+        }
+        .cat-name {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            color: #3A2A3A;
+        }
+        .cat-count {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(230,220,240,0.6);
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: #6A5A6A;
+            margin-left: auto;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(4px);
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            border: 1px solid rgba(255,245,235,0.85);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.4, 1);
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--pastel-pink);
+            background: white;
+        }
+        .placeholder-stripe {
+            width: 100%;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            background: linear-gradient(145deg, #FFF8F2, #FFF0EA);
+            color: #CBAACB;
+            transition: 0.2s;
+            border-bottom: 1px solid rgba(0,0,0,0.02);
+        }
+        .product-card:hover .placeholder-stripe {
+            background: #FFFCF8;
+            color: #CEAECE;
+        }
+        .product-info {
+            padding: 18px 16px;
+        }
+        .product-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            line-height: 1.35;
+            margin-bottom: 6px;
+            color: #2E2E3A;
+        }
+        .product-price {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #9E7C9E;
+            letter-spacing: -0.2px;
+        }
+
+        /* LOCAL SECTION */
+        .local-section {
+            padding: 70px 0;
+        }
+        .local-card {
+            background: rgba(255,250,245,0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 56px;
+            padding: 56px 40px;
+            text-align: center;
+            border: 1px solid rgba(255,240,230,0.8);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        .local-card::before {
+            content: '';
+            position: absolute;
+            inset: -30px;
+            background: radial-gradient(circle, var(--pastel-peach), var(--pastel-lavender));
+            opacity: 0.15;
+            filter: blur(60px);
+            z-index: -1;
+        }
+        .local-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.05));
+        }
+        .local-card h3 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 18px;
+            color: #3C2C3C;
+        }
+        .local-card p {
+            font-size: 1rem;
+            max-width: 580px;
+            margin: 0 auto;
+            color: #6A5A6E;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 36px 20px 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            border-top: 1px solid rgba(0,0,0,0.04);
+            margin-top: 30px;
+        }
+        footer strong {
+            color: #8E6E8E;
+            font-weight: 700;
+        }
+
+        @media (max-width: 880px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .logo-wrap { order: -1; }
+            .logo-img { width: min(280px, 65%); }
+            h1 { font-size: 3rem; }
+            .cat-name { font-size: 1.5rem; }
+            .product-grid { gap: 18px; }
+            .gallery-grid { gap: 16px; }
+            .cta-block { padding: 48px 24px; }
+        }
+        @media (max-width: 520px) {
+            .container { width: 90%; }
+            nav { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .cat-header { flex-wrap: wrap; }
+            .cat-count { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- soft pastel blobs, hearts, stars -->
+    <div class="bg-blobs">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="blob b4"></div>
+        <div class="blob b5"></div>
+    </div>
+    <div class="hearts">
+        <div class="heart h1">♡</div><div class="heart h2">♡</div><div class="heart h3">♡</div>
+        <div class="heart h4">♡</div><div class="heart h5">♡</div><div class="heart h6">♡</div>
+        <div class="heart h7">♡</div><div class="heart h8">♡</div><div class="heart h9">♡</div>
+        <div class="heart h10">♡</div>
+    </div>
+    <div class="stars">
+        <div class="star st1">✧</div><div class="star st2">✧</div><div class="star st3">✧</div>
+        <div class="star st4">✧</div><div class="star st5">✧</div><div class="star st6">✧</div>
+    </div>
+
+    <div class="container">
+        <nav>
+            <div class="nav-logo">milva</div>
+            <div class="nav-links">
+                <a href="#productos">PRODUCTOS</a>
+                <a href="https://wa.me/5493462123456" target="_blank" class="cta-nav">CONTACTO</a>
+            </div>
+        </nav>
+    </div>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">✦ venado tuerto · santa fe</div>
+                <h1>Impresión 3D &<br>Estampados</h1>
+                <p class="desc">
+                    Diseños con alma, materiales suaves y producción creativa. Convertimos tus ideas en piezas únicas con estética pastel y acabados cuidados.
+                </p>
+                <div class="buttons">
+                    <a href="https://wa.me/5493462123456" target="_blank" class="btn-primary">Contactar ahora</a>
+                    <a href="#trabajos" class="btn-outline">Ver trabajos</a>
+                </div>
+            </div>
+            <div class="logo-wrap">
+                <div class="glow-ring"></div>
+                <img class="logo-img" src="https://i.postimg.cc/JhgcPL5n/Chat-GPT-Image-16-may-2026-13-45-24-(1).png" alt="Milva Logo">
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contacto">
+        <div class="container">
+            <div class="cta-block">
+                <h2>tu idea hecha realidad</h2>
+                <p>
+                    Creamos piezas personalizadas con impresión 3D y estampados de alta calidad. Colores suaves, texturas delicadas y atención al detalle en cada proyecto.
+                </p>
+                <a href="https://wa.me/5493462123456" target="_blank" class="btn-primary">Pedir presupuesto</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="trabajos-section" id="trabajos">
+        <div class="container">
+            <h2 class="section-title">Nuestros trabajos</h2>
+            <p class="section-sub">Piezas llenas de ternura y estilo, hechas con dedicación artesanal.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">🖌️</div>
+                <div class="gallery-item">🎀</div>
+                <div class="gallery-item">🌸</div>
+                <div class="gallery-item">✨</div>
+                <div class="gallery-item">🧸</div>
+                <div class="gallery-item">💭</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestros productos</h2>
+            <p class="section-sub">Cada categoría está pensada para regalar emociones y momentos especiales.</p>
+
+            <!-- TAZAS -->
+            <div class="category">
+                <div class="cat-header">
+                    <div class="cat-icon">☕</div>
+                    <span class="cat-name">Tazas</span>
+                    <span class="cat-count">4 modelos</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card"><div class="placeholder-stripe">☕</div><div class="product-info"><div class="product-name">Taza personalizada</div><div class="product-price">Desde $4.500</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🎨</div><div class="product-info"><div class="product-name">Taza mágica pastel</div><div class="product-price">Desde $5.200</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">💗</div><div class="product-info"><div class="product-name">Taza pareja</div><div class="product-price">Desde $8.000</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🌟</div><div class="product-info"><div class="product-name">Full print floral</div><div class="product-price">Desde $5.800</div></div></div>
+                </div>
+            </div>
+
+            <!-- REMERAS -->
+            <div class="category">
+                <div class="cat-header">
+                    <div class="cat-icon">👕</div>
+                    <span class="cat-name">Remeras</span>
+                    <span class="cat-count">4 modelos</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card"><div class="placeholder-stripe">👕</div><div class="product-info"><div class="product-name">Remera básica</div><div class="product-price">Desde $9.000</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🌸</div><div class="product-info"><div class="product-name">Diseño exclusivo</div><div class="product-price">Desde $10.500</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">💮</div><div class="product-info"><div class="product-name">Estampa delicada</div><div class="product-price">Desde $9.500</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🌈</div><div class="product-info"><div class="product-name">Pastel rainbow</div><div class="product-price">Desde $11.000</div></div></div>
+                </div>
+            </div>
+
+            <!-- LLAVEROS -->
+            <div class="category">
+                <div class="cat-header">
+                    <div class="cat-icon">🔑</div>
+                    <span class="cat-name">Llaveros</span>
+                    <span class="cat-count">4 modelos</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card"><div class="placeholder-stripe">🔑</div><div class="product-info"><div class="product-name">Llavero custom</div><div class="product-price">Desde $2.500</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🐾</div><div class="product-info"><div class="product-name">Mascota 3D</div><div class="product-price">Desde $2.800</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">💎</div><div class="product-info"><div class="product-name">Edición especial</div><div class="product-price">Desde $3.200</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🎁</div><div class="product-info"><div class="product-name">Pack regalo</div><div class="product-price">Desde $2.900</div></div></div>
+                </div>
+            </div>
+
+            <!-- STICKERS -->
+            <div class="category">
+                <div class="cat-header">
+                    <div class="cat-icon">🎯</div>
+                    <span class="cat-name">Stickers</span>
+                    <span class="cat-count">4 modelos</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card"><div class="placeholder-stripe">🎯</div><div class="product-info"><div class="product-name">Vinilo brillante</div><div class="product-price">Desde $800</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">✨</div><div class="product-info"><div class="product-name">Holográfico pastel</div><div class="product-price">Desde $1.200</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">📦</div><div class="product-info"><div class="product-name">Pack x6</div><div class="product-price">Desde $3.000</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🖤</div><div class="product-info"><div class="product-name">Sticker mate</div><div class="product-price">Desde $1.000</div></div></div>
+                </div>
+            </div>
+
+            <!-- IMPRESIÓN 3D -->
+            <div class="category">
+                <div class="cat-header">
+                    <div class="cat-icon">🖨️</div>
+                    <span class="cat-name">Impresión 3D</span>
+                    <span class="cat-count">4 modelos</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card"><div class="placeholder-stripe">🖨️</div><div class="product-info"><div class="product-name">Figura custom</div><div class="product-price">Desde $6.000</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🏠</div><div class="product-info"><div class="product-name">Deco hogar</div><div class="product-price">Desde $7.500</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🧩</div><div class="product-info"><div class="product-name">Accesorio 3D</div><div class="product-price">Desde $4.800</div></div></div>
+                    <div class="product-card"><div class="placeholder-stripe">🚀</div><div class="product-info"><div class="product-name">Proyecto especial</div><div class="product-price">A consultar</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="local-section">
+        <div class="container">
+            <div class="local-card">
+                <div class="local-icon">📍</div>
+                <h3>Somos de Venado Tuerto</h3>
+                <p>
+                    Nacidas en el corazón de Santa Fe, nuestras piezas llevan la calidez de lo hecho a mano, con materiales nobles y una estética que abraza lo suave y lo genuino.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        ✨ <strong>Milva Sublimados & Estampados</strong> — Venado Tuerto, Santa Fe · Hecho con creatividad y pasión pastel
+    </footer>
+
+</body>
+</html>
